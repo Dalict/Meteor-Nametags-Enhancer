@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.dalict.nametagsenhancer.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "NametagsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

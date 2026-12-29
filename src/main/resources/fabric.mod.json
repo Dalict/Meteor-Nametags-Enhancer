@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "nametags-enhancer",
+  "version": "${version}",
+  "name": "Nametags Enhancer",
+  "description": "Meteor Client 26.3 addon that enhances Nametags with reorderable info, vanilla-matched 3D scaling, configurable item/durability scales, main-hand item name, Future-style enchant layout, and optimized dropped item labels.",
+  "authors": [
+    "Dalict"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "com.dalict.nametagsenhancer.NametagsEnhancerAddon"
+    ]
+  },
+  "mixins": [
+    "nametags-enhancer.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "${minecraft_compat}",
+    "meteor-client": "${meteor_compat}"
+  },
+  "custom": {
+    "meteor-client:color": "145,61,226"
+  }
+}
