@@ -1,21 +1,23 @@
 # Nametags Enhancer
 
-A standalone **Meteor Client 26.3** addon that enhances Meteor's built-in `Nametags` module with a Future-style player nametag layout, vanilla-matched 3D scaling, and optimized dropped item labels.
+A standalone **Meteor Client** addon for **Minecraft 26.2 and 26.3** that enhances Meteor's built-in `Nametags` module with a Future-style player nametag layout, vanilla-matched 3D scaling, and optimized dropped item labels.
 
-> **Version support:** This project is developed for **Minecraft 26.3** and **Meteor Client 26.3** only. The code in this repository targets that single version; there are no multi-version branches or compatibility layers for other Minecraft versions.
+> **Version support:** This project is developed for **Minecraft 26.2/26.3** and the matching **Meteor Client 26.2/26.3**. The same source tree builds a separate jar for each supported version; other Minecraft versions are not supported.
 
 ## Requirements
 
-- Minecraft **26.3**
-- Meteor Client **26.3** (`26.3-SNAPSHOT` artifacts used for building)
-- Fabric Loader **0.19.5** or newer
-- Java **25** (required by Minecraft 26.3 and the build toolchain)
+- Minecraft **26.2** or **26.3**
+- Meteor Client matching the Minecraft version (`26.2-SNAPSHOT` / `26.3-SNAPSHOT` artifacts used for building)
+- Fabric Loader **0.19.5+** for 26.3, **0.20.1+** for 26.2
+- Java **25** (required by Minecraft 26.x and the build toolchain)
 
 ## Installation
 
-1. Install Fabric Loader and Meteor Client for Minecraft 26.3.
-2. Build the jar (see [Building](#building)) or use a prebuilt 26.3 jar.
-3. Put `nametags-enhancer-1.0.0-fabric-26.3.jar` into your `mods` folder.
+1. Install Fabric Loader and Meteor Client for your Minecraft version (26.2 or 26.3).
+2. Build the matching jar (see [Building](#building)) or use a prebuilt jar:
+   - Minecraft 26.3: `nametags-enhancer-1.0.0-fabric-26.3.jar`
+   - Minecraft 26.2: `nametags-enhancer-1.0.0-fabric-26.2.jar`
+3. Put the matching jar into your `mods` folder.
 4. Enable Meteor's `Nametags` module and the addon's `Nametags Enhancer` module in the **Render** category.
 5. Configure the settings from the `Nametags Enhancer` module screen.
 
@@ -45,25 +47,30 @@ All settings are in the `Nametags Enhancer` module screen:
 
 ## Building
 
-The project uses Fabric Loom's non-obfuscated mode (Mojang names at runtime, no remap step), matching Meteor Client's own 26.3 build.
+The project uses Fabric Loom's non-obfuscated mode (Mojang names at runtime, no remap step), matching Meteor Client's own 26.x build. The default target is Minecraft 26.3.
+
+For Minecraft 26.3:
 
 ```bash
-./gradlew build
+./gradlew clean build
 ```
 
-On Windows:
+For Minecraft 26.2:
 
-```powershell
-gradlew.bat build
+```bash
+./gradlew clean build -Pminecraft_version=26.2 -Ploader_version=0.20.1
 ```
 
-Artifact:
+On Windows, use `gradlew.bat` in place of `./gradlew`.
+
+Artifacts:
 
 ```text
 build/libs/nametags-enhancer-1.0.0-fabric-26.3.jar
+build/libs/nametags-enhancer-1.0.0-fabric-26.2.jar
 ```
 
-The build downloads Minecraft 26.3, Meteor Client 26.3-SNAPSHOT and Fabric Loader as compile-time dependencies. A Java 25 toolchain is required.
+The build downloads the selected Minecraft version, the matching Meteor Client snapshot (`26.3-SNAPSHOT` or `26.2-SNAPSHOT`) and Fabric Loader as compile-time dependencies. A Java 25 toolchain is required.
 
 ## Project Structure
 
